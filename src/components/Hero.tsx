@@ -1,35 +1,16 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   motion,
-  useMotionValue,
-  useSpring,
   useScroll,
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowUpRight, GitFork, Link2 } from "lucide-react";
+import Magnetic from "./fx/Magnetic";
+import { useIntroDone } from "./fx/intro";
+import { useIsTouch } from "@/hooks/useMediaQuery";
 import Globe from "./Globe";
-
-function Magnetic({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 180, damping: 18 });
-  const sy = useSpring(y, { stiffness: 180, damping: 18 });
-  const onMove = (e: React.MouseEvent) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    x.set((e.clientX - rect.left - rect.width / 2) * 0.28);
-    y.set((e.clientY - rect.top - rect.height / 2) * 0.28);
-  };
-  return (
-    <motion.div ref={ref} style={{ x: sx, y: sy }}
-      onMouseMove={onMove} onMouseLeave={() => { x.set(0); y.set(0); }}>
-      {children}
-    </motion.div>
-  );
-}
 
 const ROLES = [
   "MERN Developer",
@@ -38,8 +19,7 @@ const ROLES = [
   "LLM Builder",
   "React Developer",
   "Node.js Engineer",
-  "Next.js Developer",
-  "TypeScript Developer",
+  "Real-Time Systems Builder",
   "REST API Developer",
   "AI Integration Engineer",
   "Real-time Systems Dev",
@@ -56,7 +36,9 @@ export default function Hero() {
   const { scrollY } = useScroll();
   const dynamicSpacing = useTransform(scrollY, [0, 650], ["-0.02em", "0.38em"]);
 
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsTouch();
+  const ready = useIntroDone();
+
   const [contactVisible, setContactVisible] = useState(false);
 
   const [roleIdx, setRoleIdx] = useState(0);
@@ -64,8 +46,6 @@ export default function Hero() {
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
-    setIsMobile(window.matchMedia("(pointer: coarse)").matches);
-
     const el = document.getElementById("contact");
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -90,8 +70,11 @@ export default function Hero() {
         const t = setTimeout(() => setDisplayed(d => d.slice(0, -1)), 38);
         return () => clearTimeout(t);
       }
-      setRoleIdx(i => (i + 1) % ROLES.length);
-      setTyping(true);
+      const t = setTimeout(() => {
+        setRoleIdx(i => (i + 1) % ROLES.length);
+        setTyping(true);
+      }, 300);
+      return () => clearTimeout(t);
     }
   }, [displayed, typing, roleIdx]);
 
@@ -103,7 +86,9 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative h-[100svh] md:h-screen min-h-[660px] flex flex-col bg-background">
+    <section
+      className="relative h-[100svh] md:h-screen min-h-[660px] flex flex-col bg-background"
+    >
 
       {/* ── Globe — centered, fades on scroll ── */}
       <div className="fixed inset-0 z-5">
@@ -121,6 +106,14 @@ export default function Hero() {
         style={{ background: "linear-gradient(to top, rgba(5,5,5,0.98), transparent)" }}
         aria-hidden />
 
+      {!ready && (
+        // Server/initial HTML keeps the real heading for SEO and screen readers
+        <div className="sr-only">
+          <h1>Arjun S Nair</h1>
+          <p>Full Stack AI Integration Developer</p>
+        </div>
+      )}
+      {ready && (<>
       {/* ── TOP BAR ── */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
@@ -146,7 +139,7 @@ export default function Hero() {
           <GitFork className="h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
         </a>
         <span className="h-12 w-[1px] bg-border-subtle" />
-        <a href="https://linkedin.com/in/arjun-s-nair" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.linkedin.com/in/arjun-s-nair-dev" target="_blank" rel="noopener noreferrer"
           className="group text-text-muted hover:text-accent-white transition-colors duration-300">
           <Link2 className="h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
         </a>
@@ -227,6 +220,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 1.25 }}
             className="flex items-center gap-3 shrink-0"
           >
+            <Magnetic>
             <motion.button
               onClick={handleScrollToWork}
               whileHover={{ scale: 1.04 }}
@@ -237,7 +231,9 @@ export default function Hero() {
               Explore Projects
               <ArrowUpRight className="h-3 w-3 group-hover:translate-x-px group-hover:-translate-y-px transition-transform duration-300" />
             </motion.button>
+            </Magnetic>
 
+            <Magnetic>
             <motion.a
               href="/Arjun_Nair_Resume.pdf"
               download="Arjun_Nair_Resume.pdf"
@@ -248,6 +244,7 @@ export default function Hero() {
             >
               Download CV
             </motion.a>
+            </Magnetic>
           </motion.div>
         </div>
       </motion.div>
@@ -266,6 +263,7 @@ export default function Hero() {
         </Magnetic>
       </motion.div>
 
+      </>)}
     </section>
   );
 }

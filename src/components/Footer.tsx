@@ -2,7 +2,7 @@
 
 export default function Footer() {
   const socials = [
-    { label: "LinkedIn", href: "https://linkedin.com/in/arjun-s-nair" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/arjun-s-nair-dev" },
     { label: "GitHub", href: "https://github.com/Arjun-SN04" },
     { label: "Email", href: "mailto:2004arjunsnair@gmail.com" },
   ];

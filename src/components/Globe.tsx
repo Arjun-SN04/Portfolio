@@ -97,7 +97,6 @@ export default function Globe() {
     let rafId: number;
     const cameraDistance = 450;
     const isMobile = window.matchMedia("(pointer: coarse)").matches;
-    let frameCount = 0;
 
     // Stable logical dimensions — set once per resize, never read from canvas mid-tick
     // This prevents mobile address-bar show/hide from causing positional jumps each frame

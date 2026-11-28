@@ -2,46 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import {
-  SiReact, SiNodedotjs, SiMongodb, SiExpress, SiSocketdotio,
-  SiTailwindcss, SiJavascript, SiPython, SiHtml5, SiCss,
-  SiGit, SiGithub, SiVercel, SiPostman, SiMysql, SiNumpy, SiPandas,
-  SiStripe, SiCloudinary, SiMapbox, SiOpenjdk, SiNetlify, SiJsonwebtokens, SiRender,
-} from "react-icons/si";
-import type { IconType } from "react-icons";
-
-interface Tech {
-  name: string;
-  Icon: IconType;
-  color: string;
-}
-
-const techStack: Tech[] = [
-  { name: "React",      Icon: SiReact,       color: "#61DAFB" },
-  { name: "Node.js",    Icon: SiNodedotjs,   color: "#6DB33F" },
-  { name: "MongoDB",    Icon: SiMongodb,     color: "#47A248" },
-  { name: "JavaScript", Icon: SiJavascript,  color: "#F7DF1E" },
-  { name: "Python",     Icon: SiPython,      color: "#FFD43B" },
-  { name: "Express",    Icon: SiExpress,     color: "#c8c8c8" },
-  { name: "Socket.io",  Icon: SiSocketdotio, color: "#c8c8c8" },
-  { name: "Tailwind",   Icon: SiTailwindcss, color: "#38bdf8" },
-  { name: "HTML5",      Icon: SiHtml5,       color: "#E34F26" },
-  { name: "CSS3",       Icon: SiCss,         color: "#1572B6" },
-  { name: "Git",        Icon: SiGit,         color: "#F05032" },
-  { name: "GitHub",     Icon: SiGithub,      color: "#d0d0d0" },
-  { name: "Postman",    Icon: SiPostman,     color: "#FF6C37" },
-  { name: "Vercel",     Icon: SiVercel,      color: "#d0d0d0" },
-  { name: "MySQL",      Icon: SiMysql,       color: "#4479A1" },
-  { name: "NumPy",      Icon: SiNumpy,       color: "#4dabcf" },
-  { name: "Pandas",     Icon: SiPandas,      color: "#e870b8" },
-  { name: "Stripe",     Icon: SiStripe,      color: "#635BFF" },
-  { name: "Cloudinary", Icon: SiCloudinary,  color: "#3448C5" },
-  { name: "Mapbox",     Icon: SiMapbox,      color: "#4264FB" },
-  { name: "Java",       Icon: SiOpenjdk,     color: "#F89820" },
-  { name: "Render",     Icon: SiRender,      color: "#46E3B7" },
-  { name: "Netlify",    Icon: SiNetlify,     color: "#00C7B7" },
-  { name: "JWT",        Icon: SiJsonwebtokens, color: "#d63aff" },
-];
+import RevealText from "./fx/RevealText";
+import { techStack, type Tech } from "@/data/tech";
+import SkillSphere from "./fx/SkillSphere";
 
 function TechIcon({ tech, index }: { tech: Tech; index: number }) {
   const { Icon, color, name } = tech;
@@ -71,10 +34,19 @@ function TechIcon({ tech, index }: { tech: Tech; index: number }) {
         (e.currentTarget as HTMLDivElement).style.backgroundColor = "";
       }}
     >
-      <Icon
-        className="text-[26px] sm:text-[30px] transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
-        style={{ color }}
-      />
+      {Icon ? (
+        <Icon
+          className="text-[26px] sm:text-[30px] transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
+          style={{ color }}
+        />
+      ) : (
+        <span
+          className="flex h-[26px] sm:h-[30px] items-center font-hanken text-[18px] sm:text-[21px] font-extrabold transition-transform duration-300 group-hover:scale-110"
+          style={{ color }}
+        >
+          {name.slice(0, 2)}
+        </span>
+      )}
       <span className="font-mono text-[7px] sm:text-[8px] uppercase tracking-wider text-text-muted group-hover:text-accent-white/70 transition-colors duration-300 text-center leading-tight">
         {name}
       </span>
@@ -101,7 +73,7 @@ export default function Skills() {
     >
       <motion.div
         style={{ y, opacity }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-gutter-grid"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-gutter-grid"
       >
         {/* Left column */}
         <div className="lg:col-span-4">
@@ -116,15 +88,7 @@ export default function Skills() {
           </motion.span>
 
           <div className="overflow-hidden mb-6">
-            <motion.h2
-              initial={{ y: "100%" }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-              className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none"
-            >
-              Technical<br />Stack
-            </motion.h2>
+            <RevealText lines={["Technical", "Stack"]} className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none" />
           </div>
 
           <motion.p
@@ -134,7 +98,7 @@ export default function Skills() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="font-hanken text-sm text-text-muted max-w-sm leading-relaxed"
           >
-            Full-stack + AI toolkit spanning LLM integration (Gemini, Groq), backend systems, databases, and devtools — built through production work at IFOA and personal projects.
+            Full-stack + AI toolkit: LLM integration (Gemini, OpenAI, Groq), real-time systems (Socket.IO, WebRTC), MongoDB/SQL, and Docker + Nginx deployments on Oracle Cloud — built through production work at IFOA and personal projects.
           </motion.p>
 
           <motion.div
@@ -167,9 +131,21 @@ export default function Skills() {
           </motion.div>
         </div>
 
-        {/* Right column — icon grid */}
+        {/* Right column — 3D sphere on desktop, icon grid on smaller screens */}
         <div className="lg:col-span-8">
-          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-3">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: -8 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden lg:block"
+          >
+            <SkillSphere items={techStack} />
+            <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.3em] text-text-muted/60">
+              Move your cursor to spin
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-3 lg:hidden">
             {techStack.map((tech, i) => (
               <TechIcon key={tech.name} tech={tech} index={i} />
             ))}

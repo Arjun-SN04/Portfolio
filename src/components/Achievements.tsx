@@ -2,17 +2,63 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { GraduationCap, Award, CheckCircle2, Bookmark } from "lucide-react";
+import RevealText from "./fx/RevealText";
+import { GraduationCap, Award, CheckCircle2, type LucideIcon } from "lucide-react";
+
+const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 const honors = [
-  { label: "Smart India Hackathon (SIH)", badge: "Qualifier" },
-  { label: "Microsoft Imagine Cup", badge: "Qualifier" },
-  { label: "Technical Quiz Event", badge: "1st Prize" },
-  { label: "Circuit Design Competition", badge: "1st Prize" },
-  { label: "Hackathon Competition", badge: "2nd Prize" },
-  { label: "Developer Bootcamp", badge: "Selected" },
-  { label: "24-Hour Live Coding Hackathon", badge: "Participant" },
+  { label: "Patent", badge: "Holder", strong: true },
+  { label: "Technical Quiz Event", badge: "Winner", strong: true },
+  { label: "Circuit Design Competition", badge: "Winner", strong: true },
+  { label: "Hackathon Competition", badge: "Runner-Up", strong: false },
+  { label: "Smart India Hackathon (SIH)", badge: "Qualifier", strong: false },
+  { label: "Microsoft Imagine Cup", badge: "Qualifier", strong: false },
+  { label: "Developer Bootcamp", badge: "Selected", strong: false },
 ];
+
+const certifications = [
+  "Full-Stack Web Development",
+  "Data Structures & Algorithms",
+  "Cisco Cybersecurity",
+];
+
+function Card({
+  eyebrow,
+  title,
+  Icon,
+  delay = 0,
+  className = "",
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  Icon: LucideIcon;
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7, ease: EASE, delay }}
+      className={`group rounded-lg border border-border-subtle bg-surface-dim p-6 hover:border-white/10 transition-colors duration-300 ${className}`}
+    >
+      <div className="flex items-center justify-between mb-4">
+        <span className="font-mono text-[10px] text-text-muted uppercase tracking-[0.2em]">
+          {eyebrow}
+        </span>
+        <Icon className="h-4 w-4 text-text-muted group-hover:text-accent-white transition-colors duration-300" />
+      </div>
+      <h3 className="font-hanken text-lg font-extrabold uppercase tracking-tight text-accent-white mb-4">
+        {title}
+      </h3>
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Achievements() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -26,234 +72,101 @@ export default function Achievements() {
   const opacity = useSpring(rawOpacity, { stiffness: 65, damping: 18 });
 
   return (
-    <section ref={sectionRef} id="honors" className="py-section-gap px-[5vw] relative z-20 border-t border-border-subtle">
+    <section
+      ref={sectionRef}
+      id="honors"
+      className="py-section-gap px-margin-page relative z-20 border-t border-border-subtle"
+    >
       <motion.div style={{ y, opacity }}>
-
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 relative pb-6">
-        <div className="overflow-hidden">
-          <motion.h2
-            initial={{ y: "100%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-            className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight"
-          >
-            Education &amp; Honors
-          </motion.h2>
-        </div>
-        <motion.span
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mt-2 md:mt-0"
-        >
-          04 — Credentials
-        </motion.span>
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-          className="absolute bottom-0 left-0 right-0 h-[1px] bg-border-subtle origin-left"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-grid">
-
-        {/* Education Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-          whileHover={{ borderColor: "rgba(255,255,255,0.1)" }}
-          className="lg:col-span-4"
-        >
-          <div className="border border-border-subtle bg-surface-dim p-8 h-full flex flex-col justify-between transition-colors duration-300 group">
-            <div>
-              <div className="flex justify-between items-center mb-8">
-                <span className="font-mono text-xs text-text-muted uppercase tracking-widest">Academic Record</span>
-                <motion.div whileHover={{ rotate: 10, scale: 1.2 }} transition={{ duration: 0.2 }}>
-                  <GraduationCap className="h-5 w-5 text-text-muted group-hover:text-accent-white transition-colors duration-300" />
-                </motion.div>
-              </div>
-              <h3 className="font-hanken text-xl font-extrabold uppercase tracking-tight text-accent-white mb-6">
-                Education
-              </h3>
-
-              <div className="space-y-6">
-                <motion.div
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                  <h4 className="font-hanken text-sm font-extrabold uppercase text-accent-white">
-                    B.Tech, Computer Science &amp; Engineering
-                  </h4>
-                  
-                  <div className="flex items-center gap-2 mt-2 font-mono text-[10px]">
-                    <span className="text-border-accent">|</span>
-                    <span className="text-text-muted">2022 – 2026</span>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.35 }}
-                  className="pt-4 border-t border-border-subtle/50"
-                >
-                  <h4 className="font-hanken text-sm font-bold uppercase text-accent-white">
-                    St Columbus School
-                  </h4>
-                  <div className="space-y-1 mt-2 font-mono text-[10px] text-text-muted">
-                    <div>Class XII:(2022)</div>
-                    <div>Class X: (2020)</div>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-
-            <div className="font-mono text-[9px] text-text-muted mt-12 uppercase tracking-widest">
-              
-            </div>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row justify-between items-baseline mb-12 relative pb-6">
+          <div className="overflow-hidden">
+            <RevealText lines={["Education & Honors"]} className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight" />
           </div>
-        </motion.div>
+          <motion.span
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mt-2 md:mt-0"
+          >
+            04 — Credentials
+          </motion.span>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: EASE }}
+            className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle origin-left"
+          />
+        </div>
 
-        {/* Honors Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number], delay: 0.1 }}
-          whileHover={{ borderColor: "rgba(255,255,255,0.1)" }}
-          className="lg:col-span-5"
-        >
-          <div className="border border-border-subtle bg-surface-dim p-8 h-full flex flex-col justify-between transition-colors duration-300 group">
-            <div>
-              <div className="flex justify-between items-center mb-8">
-                <span className="font-mono text-xs text-text-muted uppercase tracking-widest">Competition</span>
-                <motion.div whileHover={{ rotate: 10, scale: 1.2 }} transition={{ duration: 0.2 }}>
-                  <Award className="h-5 w-5 text-text-muted group-hover:text-accent-white transition-colors duration-300" />
-                </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left: Education + Certifications */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <Card eyebrow="Academic Record" title="Education" Icon={GraduationCap}>
+              <h4 className="font-hanken text-[15px] font-bold text-accent-white">
+                B.Tech, Computer Science &amp; Engineering
+              </h4>
+              <p className="font-hanken text-[13px] text-text-muted mt-1">
+                Dronacharya Group of Institutions (AKTU)
+              </p>
+              <div className="flex items-center gap-2 mt-3 font-mono text-[10px] text-text-muted">
+                <span>2022 – 2026</span>
+                <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-emerald-300 uppercase tracking-wider">
+                  Graduated
+                </span>
               </div>
-              <h3 className="font-hanken text-xl font-extrabold uppercase tracking-tight text-accent-white mb-6">
-                Honors &amp; Hackathons
-              </h3>
+            </Card>
 
-              <ul className="space-y-3">
-                {honors.map((honor, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
-                    className="flex items-center justify-between gap-3"
+            <Card eyebrow="Verified" title="Certifications" Icon={CheckCircle2} delay={0.1} className="flex-1">
+              <ul className="divide-y divide-border-subtle/60">
+                {certifications.map((cert) => (
+                  <li
+                    key={cert}
+                    className="flex items-center gap-2.5 py-2.5 first:pt-0 last:pb-0 font-hanken text-[13px] text-text-muted"
                   >
-                    <div className="flex items-start gap-2.5">
-                      <span className="text-accent-white font-mono text-[10px] mt-0.5 select-none shrink-0">/ </span>
-                      <span className="font-hanken text-[13px] text-text-muted">{honor.label}</span>
-                    </div>
-                    <motion.span
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.15 }}
-                      className={`font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 shrink-0 ${
-                        honor.badge.includes("1st")
-                          ? "border border-accent-white/30 text-accent-white/80 bg-white/5"
-                          : honor.badge === "Qualifier" || honor.badge === "Selected"
-                          ? "border border-border-accent text-text-muted"
-                          : "border border-border-subtle text-text-muted"
-                      }`}
-                    >
-                      {honor.badge}
-                    </motion.span>
-                  </motion.li>
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400/70" />
+                    {cert}
+                  </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="font-mono text-[9px] text-text-muted mt-12 uppercase tracking-widest">
-              COMPETITIVE TEAM PLAYER
-            </div>
+            </Card>
           </div>
-        </motion.div>
 
-        {/* Certs + Pursuing */}
-        <div className="lg:col-span-3 flex flex-col gap-6 h-full">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number], delay: 0.2 }}
-            whileHover={{ borderColor: "rgba(255,255,255,0.1)" }}
-            className="border border-border-subtle bg-surface-dim p-6 transition-colors duration-300 group flex-1 flex flex-col justify-between"
+          {/* Right: Honors */}
+          <Card
+            eyebrow="Competition"
+            title="Honors & Hackathons"
+            Icon={Award}
+            delay={0.15}
+            className="lg:col-span-7"
           >
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <span className="font-mono text-[10px] text-text-muted uppercase">Verified</span>
-                <motion.div whileHover={{ rotate: 15, scale: 1.2 }} transition={{ duration: 0.2 }}>
-                  <CheckCircle2 className="h-4 w-4 text-text-muted group-hover:text-accent-white transition-colors duration-300" />
-                </motion.div>
-              </div>
-              <h4 className="font-hanken text-xs font-extrabold uppercase tracking-tight text-accent-white mb-4">
-                Certifications
-              </h4>
-              <div className="space-y-3 font-hanken text-xs text-text-muted">
-                {["Full-Stack Web Development", "Data Structures & Algorithms", "Cisco Cybersecurity"].map((cert, i) => (
-                  <motion.div
-                    key={cert}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                    className={i > 0 ? "pt-2 border-t border-border-subtle/50" : ""}
+            <ul className="divide-y divide-border-subtle/60">
+              {honors.map((honor, i) => (
+                <motion.li
+                  key={honor.label}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.2 + i * 0.05 }}
+                  className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                >
+                  <span className="font-hanken text-[14px] text-accent-white/85">{honor.label}</span>
+                  <span
+                    className={`font-mono text-[9px] uppercase tracking-wider rounded-sm px-2 py-0.5 shrink-0 border ${
+                      honor.strong
+                        ? "border-white/25 bg-white/5 text-accent-white/90"
+                        : "border-border-accent text-text-muted"
+                    }`}
                   >
-                    {cert}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number], delay: 0.3 }}
-            whileHover={{ borderColor: "rgba(255,255,255,0.1)" }}
-            className="border border-border-subtle bg-surface-dim p-6 transition-colors duration-300 group flex-1 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <span className="font-mono text-[10px] text-text-muted uppercase">In Progress</span>
-                <Bookmark className="h-4 w-4 text-text-muted animate-pulse" />
-              </div>
-              <h4 className="font-hanken text-xs font-extrabold uppercase tracking-tight text-accent-white mb-4">
-                Currently Pursuing
-              </h4>
-              <div className="space-y-3 font-hanken text-xs text-text-muted">
-                {["Prompt Engineering for Generative AI", "Machine Learning Fundamentals (Python)"].map((course, i) => (
-                  <motion.div
-                    key={course}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                    className={i > 0 ? "pt-2 border-t border-border-subtle/50" : ""}
-                  >
-                    {course}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+                    {honor.badge}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+          </Card>
         </div>
-      </div>
       </motion.div>
     </section>
   );

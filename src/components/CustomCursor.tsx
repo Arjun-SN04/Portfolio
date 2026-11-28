@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useIsTouch } from "@/hooks/useMediaQuery";
+
+type CursorType = "default" | "pointer" | "view" | "copy";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
-  const [cursorType, setCursorType] = useState<"default" | "pointer" | "view" | "copy">("default");
-  const [isVisible, setIsVisible] = useState(false);
+  const [cursorType, setCursorType] = useState<CursorType>("default");
+  const isTouch = useIsTouch();
+  const isVisible = !isTouch;
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -15,11 +19,7 @@ export default function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Check if touch device
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
     if (isTouch) return;
-
-    setIsVisible(true);
     document.body.classList.add("has-custom-cursor");
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -34,7 +34,7 @@ export default function CustomCursor() {
       const interactiveEl = target.closest("a, button, [data-cursor]");
       if (interactiveEl) {
         const type = interactiveEl.getAttribute("data-cursor") || "pointer";
-        setCursorType(type as any);
+        setCursorType(type as CursorType);
       } else {
         setCursorType("default");
       }
@@ -48,7 +48,7 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [cursorX, cursorY]);
+  }, [cursorX, cursorY, isTouch]);
 
   if (!isVisible) return null;
 

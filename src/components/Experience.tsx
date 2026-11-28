@@ -1,282 +1,247 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { Calendar, MapPin } from "lucide-react";
+import { useRef } from "react";
+import Tilt from "./fx/Tilt";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import RevealText from "./fx/RevealText";
+import {
+  MapPin,
+  ArrowRight,
+  ClipboardCheck,
+  CreditCard,
+  BookOpen,
+  Globe,
+  Users,
+  CodeXml,
+  Briefcase,
+  type LucideIcon,
+} from "lucide-react";
+
+const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
+
+interface Highlight {
+  title: string;
+  Icon: LucideIcon;
+  text: string;
+  tags: string[];
+}
 
 interface ExpJob {
   title: string;
   company: string;
-  companyFull: string;
+  companyFull?: string;
   location: string;
   period: string;
   current: boolean;
-  badge: React.ReactNode;
-  points: { num: string; text: React.ReactNode }[];
-  tools: string[];
+  steps?: string[]; // role progression, e.g. intern → full-time
+  highlights: Highlight[];
 }
 
 const jobs: ExpJob[] = [
   {
     title: "Full Stack AI Integration Developer",
     company: "IFOA",
-    companyFull: "International Flight Operational Academy",
+    companyFull: "International Flight Operations Academy",
     location: "New Delhi, IN",
-    period: "March 2026 – Present",
+    period: "Mar 2026 – Present",
     current: true,
-    badge: (
-      <>4 Production Systems &middot; <strong>13+ Defects Resolved</strong> &middot; Active Role</>
-    ),
-    points: [
+    steps: ["Intern · Mar – Jun 2026", "Full-time · Jun 2026 – Now"],
+    highlights: [
       {
-        num: "01/",
-        text: (
-          <>
-            Architected a provider-agnostic{" "}
-            <strong className="text-accent-white/80">LLM abstraction layer</strong> (Gemini
-            primary, Groq/OpenAI-compatible fallback) with automatic failover and token-usage
-            logging; built an Edge-TTS audio pipeline with SHA-256 token signing, Mermaid.js
-            concept-flow rendering, and Mongoose-cached AI responses powering rule explanations,
-            scenario decision trees, and auto-graded quizzes.
-          </>
-        ),
+        title: "Training Management Platform",
+        Icon: ClipboardCheck,
+        text: "Grew a certificate generator into a 100K-line MERN platform for exams, attendance, feedback and EASA/ICAO certificates. Auto-graded exams, live quizzes over SSE, and a Gemini assistant with OpenAI fallback and voice input.",
+        tags: ["MERN", "SSE", "Gemini", "PDFKit", "R2"],
       },
       {
-        num: "02/",
-        text: (
-          <>
-            Engineered a{" "}
-            <strong className="text-accent-white/80">JWT/bcrypt-secured MERN certificate service</strong>{" "}
-            generating EASA Part ORO.GEN.110(c) and ICAO Doc 10106/9868-compliant PDFs via
-            pdf-lib and PDFKit, with Mongoose schemas modeling 12 selectable recurrent-training
-            modules and full participant CRUD.
-          </>
-        ),
+        title: "Subscription & Billing",
+        Icon: CreditCard,
+        text: "Individual and airline plans with Stripe PaymentIntents and signed webhooks, JWT + email OTP login, renewal reminders, atomic invoicing, live support chat and a Gemini support bot.",
+        tags: ["React 19", "Stripe", "Socket.IO", "node-cron"],
       },
       {
-        num: "03/",
-        text: (
-          <>
-            Built a{" "}
-            <strong className="text-accent-white/80">Stripe-integrated subscription billing service</strong>{" "}
-            with the Gemini SDK, MJML-templated transactional email pipelines, node-cron renewal
-            jobs, ExcelJS reporting exports, and helmet/express-rate-limit hardening; resolved
-            13+ defects across payment, renewal, and email subsystems.
-          </>
-        ),
+        title: "Learning Platform",
+        Icon: BookOpen,
+        text: "SCORM course player with progress tracking, an AI tutor on Groq (Llama 3.3) and Gemini, text-to-speech with word highlighting, quizzes and admin analytics.",
+        tags: ["SCORM", "Groq", "Gemini", "TTS"],
       },
       {
-        num: "04/",
-        text: "Contributed to a MERN operations platform with Socket.io real-time event broadcasting, Multer file-upload handling, express-validator request validation, and role-gated HR/sprint/leave-management modules.",
+        title: "Company Website",
+        Icon: Globe,
+        text: "React site prerendered at build time for SEO, an admin CMS for courses and pages, schema-driven enrollment forms with PDF export, and live course ratings.",
+        tags: ["React", "SEO", "CMS"],
       },
-    ],
-    tools: [
-      "Gemini SDK", "Groq API", "LLM Integration", "Node.js", "Express.js",
-      "MongoDB", "Stripe API", "pdf-lib", "Socket.io", "JWT/bcrypt", "MJML", "node-cron",
+      {
+        title: "HR & Project Management",
+        Icon: Users,
+        text: "90+ Express endpoints with JWT and 5 user roles, Socket.IO notifications, sprint boards, leave approvals and MongoDB aggregation reports.",
+        tags: ["Express", "RBAC", "Socket.IO", "Aggregation"],
+      },
     ],
   },
   {
     title: "Web Development Intern",
     company: "Brainpulse",
-    companyFull: "",
     location: "Noida, IN",
-    period: "June 2025 – August 2025",
+    period: "Jun 2025 – Aug 2025",
     current: false,
-    badge: (
-      <>Delivered <strong>20% improvement</strong> in UI responsiveness</>
-    ),
-    points: [
+    highlights: [
       {
-        num: "01/",
-        text: (
-          <>
-            Built and refined responsive front-end layouts using{" "}
-            <strong className="text-accent-white/80">React.js</strong>, HTML5, CSS3, and
-            JavaScript across multiple client projects. Applied Python scripts to automate content
-            structuring and data formatting tasks.
-          </>
-        ),
-      },
-      {
-        num: "02/",
-        text: "Collaborated in a cross-functional agile team to deliver cross-browser-compatible interfaces, debug UI issues, and optimize page load performance.",
-      },
-      {
-        num: "03/",
-        text: "Assisted in organizing project documentation and content assets, contributing to structured LMS platform content development workflows.",
+        title: "Client Websites",
+        Icon: CodeXml,
+        text: "Built React.js components for client sites and Python scripts for content formatting; UI responsiveness improved by about 20%.",
+        tags: ["React.js", "JavaScript", "Python"],
       },
     ],
-    tools: ["React.js", "JavaScript", "HTML5/CSS3", "Python", "Agile", "UI Optimization"],
   },
 ];
 
-function ExperienceCard({ job }: { job: ExpJob }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    setIsMobile(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "center 65%"],
-  });
-  const rawX = useTransform(scrollYProgress, [0, 1], [isMobile ? 0 : 80, 0]);
-  const rawY = useTransform(scrollYProgress, [0, 1], [isMobile ? 30 : 0, 0]);
-  const rawOpacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
-  const cardX = useSpring(rawX, { stiffness: 65, damping: 18 });
-  const cardY = useSpring(rawY, { stiffness: 65, damping: 18 });
-  const cardOpacity = useSpring(rawOpacity, { stiffness: 65, damping: 18 });
-
+function HighlightCard({ item, index }: { item: Highlight; index: number }) {
+  const { Icon } = item;
   return (
     <motion.div
-      ref={cardRef}
-      style={{ x: cardX, y: cardY, opacity: cardOpacity }}
-      whileHover={{ borderColor: "rgba(255,255,255,0.12)" }}
-      className="group relative border border-border-subtle bg-surface-dim p-8 md:p-10 transition-colors duration-300 overflow-hidden"
+      initial={{ opacity: 0, y: 48, scale: 0.96, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.85, ease: EASE, delay: index * 0.1 }}
+      className="group flex h-full gap-4 rounded-lg border border-border-subtle bg-surface-dim/80 p-5 hover:border-white/15 hover:bg-white/[0.03] transition-colors duration-300"
     >
-      <div
-        className={`absolute left-0 top-0 bottom-0 w-0.75 ${
-          job.current
-            ? "bg-linear-to-b from-emerald-400/70 via-emerald-400/20 to-transparent"
-            : "bg-linear-to-b from-indigo-500/70 via-indigo-500/20 to-transparent"
-        }`}
-      />
       <motion.div
-        initial={{ opacity: 0.3 }}
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-        className="absolute top-0 right-0 w-8 h-8 border-t border-r border-border-accent"
-      />
-
-      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
-        <div>
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-hanken text-xl md:text-2xl font-extrabold uppercase tracking-tight text-accent-white"
-          >
-            {job.title}
-          </motion.h3>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="flex flex-wrap items-center gap-2 mt-2 text-text-muted font-mono text-xs"
-          >
-            <span className="font-bold text-accent-white uppercase">{job.company}</span>
-            {job.companyFull && (
-              <span className="text-text-muted/60">— {job.companyFull}</span>
-            )}
-            <span>•</span>
-            <div className="flex items-center gap-1">
-              <MapPin className="h-3 w-3" />
-              <span>{job.location}</span>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex items-center gap-2 bg-surface-container-low border border-border-subtle px-3 py-1.5 rounded font-mono text-xs text-text-muted"
-          >
-            <Calendar className="h-3.5 w-3.5" />
-            <span>{job.period}</span>
-          </motion.div>
-          {job.current && (
-            <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-emerald-400">
-              Current Role
-            </span>
-          )}
+        initial={{ scale: 0, rotate: -60 }}
+        whileInView={{ scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.25 + index * 0.1 }}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border-accent bg-white/[0.03] text-text-muted group-hover:text-accent-white group-hover:border-white/25 group-hover:-translate-y-0.5 transition-[color,border-color,translate] duration-300"
+      >
+        <Icon className="h-4 w-4" strokeWidth={1.75} />
+      </motion.div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h4 className="font-hanken text-[14px] font-bold text-accent-white leading-snug">
+          {item.title}
+        </h4>
+        <p className="mt-1.5 font-hanken text-[13px] text-text-muted leading-relaxed">
+          {item.text}
+        </p>
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
+          {item.tags.map((t, ti) => (
+            <motion.span
+              initial={{ opacity: 0, y: 6 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.45 + index * 0.1 + ti * 0.05 }}
+              key={t}
+              className="font-mono text-[9px] uppercase tracking-wider rounded-sm px-1.5 py-0.5 bg-white/[0.04] text-text-muted"
+            >
+              {t}
+            </motion.span>
+          ))}
         </div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="mb-6 inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded text-accent-white font-mono text-xs"
-      >
-        <span>{job.badge}</span>
-      </motion.div>
-
-      <div className="space-y-4 font-hanken text-sm text-text-muted leading-relaxed">
-        {job.points.map((item, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.45 + i * 0.12 }}
-            className="flex gap-3"
-          >
-            <span className="text-accent-white font-bold select-none mt-0.5 font-mono text-xs shrink-0">
-              {item.num}
-            </span>
-            <p>{item.text}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.8 }}
-        className="mt-8 pt-6 border-t border-border-subtle flex flex-wrap gap-2 items-center"
-      >
-        <span className="font-mono text-[10px] text-text-muted uppercase tracking-widest mr-2">
-          Core Tools:
-        </span>
-        {job.tools.map((tool) => (
-          <motion.span
-            key={tool}
-            whileHover={{ scale: 1.08, color: "#ffffff" }}
-            transition={{ duration: 0.15 }}
-            className="font-mono text-[9px] uppercase tracking-wider bg-surface-container-lowest border border-border-subtle px-2 py-0.5 text-text-muted cursor-default"
-          >
-            {tool}
-          </motion.span>
-        ))}
-      </motion.div>
     </motion.div>
   );
 }
 
-export default function Experience() {
-  const sectionRef = useRef<HTMLElement>(null);
+function TimelineItem({ job }: { job: ExpJob }) {
+  const count = job.highlights.length;
+  return (
+    <div className="relative pl-14 md:pl-16">
+      {/* Timeline node */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.3, rotate: -90 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true, amount: 0.8 }}
+        transition={{ type: "spring", stiffness: 220, damping: 15 }}
+        className={`absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border ${
+          job.current
+            ? "border-white bg-accent-white text-black shadow-[0_0_24px_rgba(255,255,255,0.25)]"
+            : "border-border-accent bg-background text-text-muted"
+        }`}
+      >
+        <Briefcase className="h-4 w-4" strokeWidth={2} />
+        {job.current && (
+          <span className="absolute inset-0 rounded-full border border-white/50 animate-ping [animation-duration:2.5s]" />
+        )}
+      </motion.div>
 
-  const { scrollYProgress: sectionProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start 30%"],
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, x: -32, filter: "blur(6px)" }}
+        whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+        className="mb-5"
+      >
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 className="font-hanken text-lg md:text-xl font-extrabold tracking-tight text-accent-white">
+            {job.title}
+          </h3>
+          <span className="shrink-0 font-mono text-[11px] text-text-muted tracking-wide">
+            {job.period}
+          </span>
+        </div>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-hanken text-[13px] text-text-muted">
+          <span className="font-semibold text-accent-white/90">{job.company}</span>
+          {job.companyFull && <span className="hidden md:inline">· {job.companyFull}</span>}
+          <span className="inline-flex items-center gap-1">
+            · <MapPin className="h-3 w-3" /> {job.location}
+          </span>
+        </div>
+        {job.steps && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+            {job.steps.map((s, i) => (
+              <span key={s} className="inline-flex items-center gap-2">
+                {i > 0 && <ArrowRight className="h-3 w-3 opacity-60" />}
+                <span
+                  className={`rounded-full border px-2.5 py-1 ${
+                    i === job.steps!.length - 1
+                      ? "border-white/25 text-accent-white/90"
+                      : "border-border-accent"
+                  }`}
+                >
+                  {s}
+                </span>
+              </span>
+            ))}
+          </div>
+        )}
+      </motion.div>
+
+      {/* Highlights */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {job.highlights.map((h, i) => {
+          const wide = count === 1 || (i === count - 1 && count % 2 === 1);
+          return (
+            <Tilt key={h.title} max={4} className={wide ? "md:col-span-2" : ""}>
+              <HighlightCard item={h} index={i} />
+            </Tilt>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  // Rail "draws" itself as the timeline scrolls through the viewport
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 70%", "end 60%"],
   });
-  const rawSectionY = useTransform(sectionProgress, [0, 1], [60, 0]);
-  const rawSectionOpacity = useTransform(sectionProgress, [0, 0.7], [0, 1]);
-  const sectionY = useSpring(rawSectionY, { stiffness: 65, damping: 18 });
-  const sectionOpacity = useSpring(rawSectionOpacity, { stiffness: 65, damping: 18 });
+  const railScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const headTop = useTransform(railScale, (v) => `calc(40px + ${v} * (100% - 40px))`);
+  const headOpacity = useTransform(railScale, [0, 0.02, 0.98, 1], [0, 1, 1, 0]);
 
   return (
     <section
-      ref={sectionRef}
       id="experience"
       className="py-section-gap px-margin-page relative z-20 border-t border-border-subtle"
     >
-      <motion.div
-        style={{ y: sectionY, opacity: sectionOpacity }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-gutter-grid"
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-gutter-grid">
         {/* Left column */}
-        <div className="lg:col-span-4 flex flex-col justify-between">
-          <div>
+        <div className="lg:col-span-3">
+          <div className="lg:sticky lg:top-28">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -287,38 +252,29 @@ export default function Experience() {
               02 — Professional History
             </motion.span>
             <div className="overflow-hidden">
-              <motion.h2
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-                }}
-                className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none"
-              >
-                Work<br />Experience
-              </motion.h2>
+              <RevealText lines={["Work", "Experience"]} className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none" />
             </div>
           </div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="hidden lg:block font-mono text-[11px] text-text-muted mt-8"
-          >
-            PRACTICAL EXPERIENCE & PROFESSIONAL GROWTH
-          </motion.div>
         </div>
 
-        {/* Right column */}
-        <div className="lg:col-span-8 space-y-12">
-          {jobs.map((job) => (
-            <ExperienceCard key={job.company} job={job} />
-          ))}
+        {/* Timeline */}
+        <div ref={timelineRef} className="relative lg:col-span-9">
+          <div className="absolute left-5 top-10 bottom-0 w-px -translate-x-1/2 bg-border-subtle" />
+          <motion.div
+            style={{ scaleY: railScale }}
+            className="absolute left-5 top-10 bottom-0 w-px -translate-x-1/2 origin-top bg-linear-to-b from-white/90 via-white/50 to-white/20"
+          />
+          <motion.div
+            style={{ top: headTop, opacity: headOpacity }}
+            className="pointer-events-none absolute left-5 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_5px_rgba(255,255,255,0.45)]"
+          />
+          <div className="space-y-14">
+            {jobs.map((job) => (
+              <TimelineItem key={job.company} job={job} />
+            ))}
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

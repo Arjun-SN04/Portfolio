@@ -26,13 +26,13 @@ export default function Contact() {
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/arjun-s-nair",
+      href: "https://www.linkedin.com/in/arjun-s-nair-dev",
       icon: Link2,
     },
   ];
 
   return (
-    <section id="contact" className="py-section-gap px-[5vw] text-center relative z-20 border-t border-border-subtle overflow-hidden">
+    <section id="contact" className="py-section-gap px-margin-page text-center relative z-20 border-t border-border-subtle overflow-hidden">
       <div className="max-w-4xl mx-auto space-y-10">
 
         <motion.span

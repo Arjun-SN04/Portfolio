@@ -6,6 +6,8 @@ import GridBackground from "@/components/GridBackground";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollProgress from "@/components/fx/ScrollProgress";
+import Preloader from "@/components/fx/Preloader";
 
 const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken-grotesk",
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
   },
   description:
-    "Full-stack web developer building real-time, data-driven applications with React.js, Node.js, and MongoDB. Computer Science undergraduate at AKTU with hands-on internship experience.",
+    "Full Stack AI Integration Developer at IFOA building MERN platforms, real-time apps and LLM-powered features with React, Node.js, MongoDB, Socket.IO, WebRTC, Gemini and Groq.",
   authors: [{ name: "Arjun S Nair" }],
   keywords: [
     "Arjun S Nair",
@@ -38,12 +40,17 @@ export const metadata: Metadata = {
     "Portfolio",
     "JavaScript",
     "Express.js",
-    "Socket.io",
+    "Socket.IO",
+    "WebRTC",
+    "AI Integration",
+    "LLM",
+    "Gemini",
+    "Groq",
   ],
   openGraph: {
-    title: "Arjun S Nair | Full-Stack Web Developer",
+    title: "Arjun S Nair | Full-Stack AI Integration Developer",
     description:
-      "Full-stack web developer building real-time, data-driven applications with React.js, Node.js, and MongoDB.",
+      "Full-stack developer building MERN platforms, real-time apps and practical AI features.",
     type: "website",
     locale: "en_US",
   },
@@ -62,6 +69,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-hanken">
         <SmoothScroll>
+          <Preloader />
+          <ScrollProgress />
           <CustomCursor />
           <GridBackground />
           <Navbar />
