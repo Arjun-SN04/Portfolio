@@ -247,9 +247,9 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mb-4 block"
+              className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent/80 mb-4 block"
             >
-              02 — Professional History
+              02 / Professional History
             </motion.span>
             <div className="overflow-hidden">
               <RevealText lines={["Work", "Experience"]} className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none" />

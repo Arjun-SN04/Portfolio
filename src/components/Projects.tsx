@@ -535,9 +535,9 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mb-3 block"
+            className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent/80 mb-3 block"
           >
-            01 — Selected Works
+            01 / Selected Works
           </motion.span>
           <RevealText lines={["Featured Projects"]} className="font-hanken text-4xl md:text-5xl font-bold uppercase tracking-tight" />
         </div>

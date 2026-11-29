@@ -49,7 +49,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-background/80 backdrop-blur-xl">
         {/* Scroll progress bar */}
         <motion.div
-          className="absolute bottom-0 left-0 right-0 h-[1px] bg-indigo-500/70 origin-left"
+          className="absolute bottom-0 left-0 right-0 h-[1px] bg-accent/70 origin-left"
           style={{ scaleX }}
         />
 

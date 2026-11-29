@@ -40,9 +40,9 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 block"
+          className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent/80 block"
         >
-          05 — Get In Touch
+          05 / Get In Touch
         </motion.span>
 
         <a

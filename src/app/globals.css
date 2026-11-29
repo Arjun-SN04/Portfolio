@@ -23,6 +23,8 @@
   --color-text-muted: #8c8c8c;
   --color-accent-white: #ffffff;
   --color-accent-hover: #b3b3b3;
+  /* Single brand accent: clean teal, used for section labels, progress bar, hero gradient */
+  --color-accent: #2dd4bf;
 
   /* Custom Spacing Tokens */
   --spacing-gutter-grid: 24px;
@@ -136,9 +138,9 @@ body::before {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
 }
 
-/* Gradient text — matches Globe's indigo/violet accent for visual cohesion */
+/* Gradient text: white fading into the teal brand accent */
 .gradient-text {
-  background: linear-gradient(135deg, #ffffff 10%, #c4b5fd 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #ffffff 15%, #99f6e4 55%, #2dd4bf 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

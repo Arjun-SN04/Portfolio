@@ -88,9 +88,9 @@ export default function Achievements() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mt-2 md:mt-0"
+            className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent/80 mt-2 md:mt-0"
           >
-            04 — Credentials
+            04 / Credentials
           </motion.span>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -108,15 +108,7 @@ export default function Achievements() {
               <h4 className="font-hanken text-[15px] font-bold text-accent-white">
                 B.Tech, Computer Science &amp; Engineering
               </h4>
-              <p className="font-hanken text-[13px] text-text-muted mt-1">
-                Dronacharya Group of Institutions (AKTU)
-              </p>
-              <div className="flex items-center gap-2 mt-3 font-mono text-[10px] text-text-muted">
-                <span>2022 – 2026</span>
-                <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-emerald-300 uppercase tracking-wider">
-                  Graduated
-                </span>
-              </div>
+              <div className="mt-3 font-mono text-[10px] text-text-muted">2022 to 2026</div>
             </Card>
 
             <Card eyebrow="Verified" title="Certifications" Icon={CheckCircle2} delay={0.1} className="flex-1">

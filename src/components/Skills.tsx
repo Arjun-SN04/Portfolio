@@ -82,9 +82,9 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-400/70 mb-4 block"
+            className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent/80 mb-4 block"
           >
-            03 — Capabilities
+            03 / Capabilities
           </motion.span>
 
           <div className="overflow-hidden mb-6">
@@ -98,7 +98,7 @@ export default function Skills() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="font-hanken text-sm text-text-muted max-w-sm leading-relaxed"
           >
-            Full-stack + AI toolkit: LLM integration (Gemini, OpenAI, Groq), real-time systems (Socket.IO, WebRTC), MongoDB/SQL, and Docker + Nginx deployments on Oracle Cloud — built through production work at IFOA and personal projects.
+            I build AI-native products end to end: LLM assistants that call tools, voice and vision features, real-time apps, and the infrastructure that keeps them running in production at IFOA and in my own projects.
           </motion.p>
 
           <motion.div
@@ -109,12 +109,13 @@ export default function Skills() {
             className="mt-8 space-y-3"
           >
             <div className="font-mono text-[9px] text-text-muted uppercase tracking-widest mb-3">
-              Primary Stack
+              What I Build
             </div>
             {[
-              { name: "React.js",  color: "#61DAFB" },
-              { name: "Node.js",   color: "#6DB33F" },
-              { name: "MongoDB",   color: "#47A248" },
+              { name: "LLM Agents & Tool Calling", detail: "Gemini · OpenAI · Groq" },
+              { name: "Voice & Multimodal AI",     detail: "Whisper · TTS · Vision" },
+              { name: "Real-time Systems",         detail: "Socket.IO · WebRTC · SSE" },
+              { name: "Production Infra",          detail: "Docker · Nginx · Oracle Cloud" },
             ].map((item, i) => (
               <motion.div
                 key={item.name}
@@ -122,10 +123,20 @@ export default function Skills() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.55 + i * 0.1 }}
-                className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-accent-white"
+                className="group flex items-start gap-3"
               >
-                <span className="text-text-muted/40">•</span>
-                {item.name}
+                <span
+                  className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150"
+                  style={{ boxShadow: "0 0 10px var(--color-accent)" }}
+                />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-accent-white">
+                    {item.name}
+                  </div>
+                  <div className="font-mono text-[9px] tracking-wider text-text-muted/70 mt-1">
+                    {item.detail}
+                  </div>
+                </div>
               </motion.div>
             ))}
           </motion.div>
