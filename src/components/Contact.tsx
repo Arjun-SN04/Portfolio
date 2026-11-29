@@ -102,7 +102,7 @@ export default function Contact() {
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-accent-white" />
                 Copied!
               </>
             ) : (

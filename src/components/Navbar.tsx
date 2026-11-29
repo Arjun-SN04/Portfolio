@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 
 export default function Navbar() {
@@ -19,8 +18,6 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   const navItems = [
     { label: "Work",       href: "#work"       },
@@ -47,11 +44,6 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-background/80 backdrop-blur-xl">
-        {/* Scroll progress bar */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-[1px] bg-accent/70 origin-left"
-          style={{ scaleX }}
-        />
 
         <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-[5vw] py-5">
           <a

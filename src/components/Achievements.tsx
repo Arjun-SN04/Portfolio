@@ -118,7 +118,7 @@ export default function Achievements() {
                     key={cert}
                     className="flex items-center gap-2.5 py-2.5 first:pt-0 last:pb-0 font-hanken text-[13px] text-text-muted"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400/70" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-text-muted" />
                     {cert}
                   </li>
                 ))}
